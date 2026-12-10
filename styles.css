@@ -53,7 +53,7 @@ body.study-list-fixed #view>.hero{flex:none}
 body.study-list-fixed #view>.card{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
 @media(max-width:700px){body.study-list-fixed .main-shell{height:calc(100dvh - 72px);padding-bottom:8px}body.study-list-fixed .header{margin-bottom:12px}body.study-list-fixed #view>.hero{padding:14px}body.study-list-fixed #view>.hero h2{font-size:22px}body.study-list-fixed #view>.hero p{margin:6px 0}}
 
-/* Give the notebook its own scroll area so the editor tools stay in reach. */
+/* Scroll the sheet below the fixed notebook controls. */
 @media screen {
   body.study-editor-fixed {
     display: flex;
@@ -88,18 +88,23 @@ body.study-list-fixed #view>.card{flex:1;min-height:0;overflow:auto;overscroll-b
   }
 
   .study-editor-fixed .study-notebook {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .study-notebook > .card-actions,
+  .study-notebook > #noteTitle,
+  .study-editor-toolbar {
+    flex: none;
+  }
+
+  .study-editor-scroll {
     flex: 1;
     min-height: 0;
     overflow: auto;
     overscroll-behavior: contain;
-    isolation: isolate;
-  }
-
-  .study-editor-toolbar {
-    position: sticky;
-    top: 0;
-    z-index: 9;
-    background: #eee8f7;
   }
 
   .study-editor-toolbar #noteTools {
@@ -110,6 +115,15 @@ body.study-list-fixed #view>.card{flex:1;min-height:0;overflow:auto;overscroll-b
 
 @media screen and (max-width: 760px) {
   .study-editor-fixed .main-shell {
+    padding-top: 12px;
     padding-bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+
+  .study-editor-fixed .header {
+    margin-bottom: 12px;
+  }
+
+  .study-editor-toolbar #noteTools {
+    max-height: 22dvh;
   }
 }
