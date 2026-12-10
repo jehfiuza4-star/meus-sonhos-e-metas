@@ -52,3 +52,64 @@ body.study-list-fixed #view{display:flex;flex-direction:column;flex:1;min-height
 body.study-list-fixed #view>.hero{flex:none}
 body.study-list-fixed #view>.card{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
 @media(max-width:700px){body.study-list-fixed .main-shell{height:calc(100dvh - 72px);padding-bottom:8px}body.study-list-fixed .header{margin-bottom:12px}body.study-list-fixed #view>.hero{padding:14px}body.study-list-fixed #view>.hero h2{font-size:22px}body.study-list-fixed #view>.hero p{margin:6px 0}}
+
+/* Give the notebook its own scroll area so the editor tools stay in reach. */
+@media screen {
+  body.study-editor-fixed {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .study-editor-fixed .app-shell,
+  .study-editor-fixed .main-shell,
+  .study-editor-fixed #view {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .study-editor-fixed .main-shell,
+  .study-editor-fixed #view {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .study-editor-fixed .main-shell {
+    padding-bottom: 12px;
+  }
+
+  .study-editor-fixed .sidebar {
+    height: 100%;
+  }
+
+  .study-editor-fixed .header {
+    flex: none;
+  }
+
+  .study-editor-fixed .study-notebook {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    isolation: isolate;
+  }
+
+  .study-editor-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 9;
+    background: #eee8f7;
+  }
+
+  .study-editor-toolbar #noteTools {
+    max-height: 30dvh;
+    overflow: auto;
+  }
+}
+
+@media screen and (max-width: 760px) {
+  .study-editor-fixed .main-shell {
+    padding-bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+}
