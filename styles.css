@@ -172,3 +172,29 @@ body.study-list-fixed #view>.card{flex:1;min-height:0;overflow:auto;overscroll-b
     max-height: 22dvh;
   }
 }
+
+@media screen {
+  .study-editor-fixed .study-notebook.is-reading {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    border-radius: 0 !important;
+  }
+
+  .study-notebook.is-reading > #noteTitle,
+  .study-notebook.is-reading .study-editor-toolbar,
+  .study-notebook.is-reading #notePageSettings,
+  .study-notebook.is-reading > .card-actions > :not([data-action="note-reading"]):not(.note-compact-nav),
+  .study-notebook.is-reading .note-compact-nav > [data-action="note-add-page"],
+  .study-notebook.is-reading .note-page-menu {
+    display: none !important;
+  }
+
+  .study-notebook.is-reading .study-paper-wrap {
+    max-width: 76rem;
+  }
+
+  .study-notebook.is-reading #noteEditor {
+    zoom: 1.25 !important;
+  }
+}
